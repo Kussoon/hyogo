@@ -32,7 +32,7 @@ button[aria-pressed="true"]{background:#d9ecf7;border:2px solid #34799d}
 const box=document.getElementById('regions'),list=document.getElementById('items'),heading=document.getElementById('selection'),status=document.getElementById('status');
 try{
  const {regions,countyByTown}=window.KussoonHyogoV2Regions;
- const response=await fetch('/v2/progressive-preview/label-index.json');
+ const response=await fetch('/maps/assets/national-runtime/progressive-preview/label-index.json');
  if(!response.ok)throw Error('市区町村データを読み込めません');
  const idx=await response.json(),hyogo=idx.entries.filter(e=>e.pref==='28');
  const byCode=new Map(hyogo.map(e=>[e.code,e])),codes=regions.flatMap(r=>r.codes);

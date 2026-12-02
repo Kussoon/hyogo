@@ -58,8 +58,8 @@ button:disabled{opacity:.45}.actions{display:flex;gap:8px;flex-wrap:wrap;margin:
 <a href="/hyogo/quiz1.html">従来のクイズ1</a> ／ <a href="/hyogo/">兵庫県トップ</a>
 </main>
 <script src="/hyogo/v2-regions.js"></script>
-<script src="/v2/progressive-preview/municipality-renderer.js"></script>
-<script src="/v2/progressive-preview/map-viewport.js"></script>
+<script src="/maps/assets/national-runtime/progressive-preview/municipality-renderer.js"></script>
+<script src="/maps/assets/national-runtime/progressive-preview/map-viewport.js"></script>
 <script>
 (async()=>{'use strict';
 const config=window.KussoonHyogoV2Regions,regions=config.regions,byId=id=>document.getElementById(id),svg=byId('map'),choices=byId('rangeChoices'),status=byId('status');
@@ -264,11 +264,11 @@ byId('start').onclick=start;byId('replay').onclick=start;byId('retryMissed').onc
 
 byId('plus').onclick=()=>viewport.zoomIn();byId('minus').onclick=()=>viewport.zoomOut();byId('reset').onclick=()=>fitMap(current);byId('prefReset').onclick=()=>fitMap(all,true);
 try{
- const [manifestRes,indexRes]=await Promise.all([fetch('/v2/data/national/2026-common/national-2026-pilot/manifest.json'),fetch('/v2/progressive-preview/label-index.json')]);
+ const [manifestRes,indexRes]=await Promise.all([fetch('/maps/data/national/2026-common/national-2026-pilot/manifest.json'),fetch('/maps/assets/national-runtime/progressive-preview/label-index.json')]);
  if(!manifestRes.ok||!indexRes.ok)throw Error('全国データ索引の読み込みに失敗');
  const manifest=await manifestRes.json(),idx=await indexRes.json(),entry=manifest.entries.find(e=>e.pref==='28');
  if(!entry||idx.count!==1905)throw Error('全国索引の構成が不正');
- const res=await fetch('/v2/data/national/2026-common/'+entry.source);if(!res.ok)throw Error('2026年データの読み込みに失敗');
+ const res=await fetch('/maps/data/national/2026-common/'+entry.source);if(!res.ok)throw Error('2026年データの読み込みに失敗');
  const topo=await res.json(),index=new Map(idx.entries.filter(x=>x.pref==='28').map(x=>[x.code,x]));
  const shapes=topo.objects.municipalities.geometries;arcs=decodeArcs(topo);
  all=shapes.map(g=>{
