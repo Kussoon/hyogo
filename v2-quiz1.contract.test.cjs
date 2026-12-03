@@ -15,9 +15,9 @@ assert(overview.indexOf('id="regions"')<overview.indexOf('id="items"'),'Ten regi
 assert.equal((overview.match(/id="regions"/g)||[]).length,1);
 assert(overview.includes('countyByTown[entry.name]'),'Overview adds counties to town names');
 assert.equal(Object.keys(win.KussoonHyogoV2Regions.countyByTown).length,12,'All 12 town county prefixes remain in shared region data');
-assert(html.includes('/v2/progressive-preview/municipality-renderer.js'),'Reuse shared V2 municipality renderer');
-assert(html.includes('/v2/progressive-preview/map-viewport.js'),'Reuse shared viewport');
-assert(html.includes('/v2/progressive-preview/label-index.json'),'Reuse 2026 nationwide name index');
+assert(html.includes('/maps/assets/national-runtime/progressive-preview/municipality-renderer.js'),'Reuse migrated shared municipality renderer');
+assert(html.includes('/maps/assets/national-runtime/progressive-preview/map-viewport.js'),'Reuse shared viewport');
+assert(html.includes('/maps/assets/national-runtime/progressive-preview/label-index.json'),'Reuse 2026 nationwide name index');
 assert(html.includes('region.codes.includes')||html.includes('.codes.includes(r.code)'),'Region codes constrain question range');
 assert(html.includes('session.answer=item.code'),'Answers use five-digit administrative codes');
 assert(!html.includes('KussoonScreenLabels'),'No independent label engine');
